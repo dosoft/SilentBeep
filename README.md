@@ -40,10 +40,12 @@ SilentBeep keeps your audio device awake by playing ultra-low frequency pulses t
 ## Download & Installation
 
 1. Download `SilentBeep-win-Setup.exe` from the [Releases](https://github.com/dosoft/SilentBeep/releases) page.
-2. Run the installer. It installs per-user into `%LocalAppData%\SilentBeep\` and requires no UAC prompt.
+2. Run the installer. It installs per-user into `%LocalAppData%\Programs\SilentBeep\` and requires no UAC prompt.
 3. SilentBeep starts automatically once installed and from every Windows login (autostart is enabled by default; you can disable it in Settings).
 
 Windows SmartScreen may warn about an unsigned publisher. Click **More info → Run anyway** to proceed.
+
+If you are upgrading from SilentBeep 1.4.1 or earlier, run this installer manually once. It migrates autostart and removes the old Velopack executable payload while preserving settings and logs; later updates work in-app again.
 
 On first launch, you'll hear a 3-note jingle indicating the app is working. The app will appear in your system tray.
 
@@ -59,11 +61,11 @@ Configure pulse behavior, audio device selection, autostart, night mode, and vie
 
 ## Auto-Updates
 
-SilentBeep checks GitHub Releases for a new version every 6 hours in the background (the first check happens 30 seconds after startup). When a new version is available it is downloaded silently and applied automatically at the next launch.
+SilentBeep checks a Minisign-signed update feed every 6 hours in the background (the first check happens 30 seconds after startup). It reads both the GitHub Pages mirror and the GitHub Releases assets and uses the highest version, so a stale mirror cannot hide a newer release.
 
-You can check for updates manually from the tray menu. When an update is downloaded, the tray menu shows **Restart to apply update**; a tray balloon also offers to restart immediately.
+You can also check manually from the tray menu or Settings. When a new version is available, choose **Download and install**; only then is the installer downloaded, verified, and launched. The installer closes and restarts the app automatically.
 
-Automatic update checking can be disabled in Settings. Even when enabled, updates are downloaded but **never applied without your explicit restart**.
+Automatic update checking can be disabled in Settings. Even when enabled, updates are **never downloaded or applied without your explicit action**.
 
 ## Troubleshooting
 
@@ -92,11 +94,11 @@ Log files are written to `%LocalAppData%\SilentBeep\logs\` and rotated daily (up
 
 SilentBeep does **not** collect any telemetry, analytics, or usage data.
 
-The app makes outbound network requests only for one purpose: checking the GitHub Releases API (`api.github.com`) every 6 hours for new versions. Only anonymous HTTP(S) traffic is used — no user-identifiable information is sent.
+The app makes outbound network requests only for one purpose: checking the signed update feed (`dosoft.github.io/SilentBeep` and the GitHub Releases assets) every 6 hours for new versions. Only anonymous HTTP(S) traffic is used — no user-identifiable information is sent.
 
 ## System Requirements
 
-- Windows 10 or later.
+- Windows 10 or later. Dark tray-menu coloring is unavailable before Windows 10 version 1903 (build 18362); those versions keep the classic light menu.
 
 ## Support
 

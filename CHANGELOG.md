@@ -8,9 +8,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 _No unreleased changes yet._
 
-## [1.4.2] - 2026-12-12
+## [2.0.0] - 2026-12-12
+
+### Breaking
+- Replace Velopack packaging and updates with a smaller per-user NSIS installer and a Minisign-signed update feed; version 1.4.2 migrates existing installations automatically.
+
 ### Changed
-- Find and install NSIS-signed updates (2.0.0 and later) in addition to Velopack ones, migrating existing installations to the new installer automatically.
+- Redesigned the Settings window.
+
+### Fixed
+- Match the tray context menu colors to the selected light or dark theme (dark menus on Windows 10 are best-effort).
+- Persist autostart setting changes so they survive restart.
+- Fix stale or partially replaced updates being offered as ready to install.
+- Restore keyboard focus and Space/Enter activation for the main Pause/Resume button in Settings.
+- Clean up broken legacy Velopack shortcuts and stale uninstall registration during migration.
+- Allow retrying an update without restarting the app after the installer fails to start.
+- Fix a stale update mirror hiding newer releases.
+- Fix rare hangs when closing Settings while audio devices connect or disconnect.
+
+### Security
+- Keep the local path and user name out of the published Minisign signature trusted comment.
 
 ## [1.4.1] - 2026-11-23
 ### Fixed
@@ -123,7 +140,6 @@ _No unreleased changes yet._
 - Graceful handling of system sleep/resume (scheduler re-aligns after wake)
 - Localized UI in English and Russian with auto-detection and manual switcher
 - Theme switcher (System / Light / Dark) with automatic detection of Windows theme
-
 
 
 
