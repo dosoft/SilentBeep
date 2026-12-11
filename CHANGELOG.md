@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 _No unreleased changes yet._
 
+## [1.4.2] - 2026-12-12
+### Changed
+- Find and install NSIS-signed updates (2.0.0 and later) in addition to Velopack ones, migrating existing installations to the new installer automatically.
+
 ## [1.4.1] - 2026-11-23
 ### Fixed
 - Minor visual rough edges in the Settings window and update notifications.
@@ -119,6 +123,7 @@ _No unreleased changes yet._
 - Graceful handling of system sleep/resume (scheduler re-aligns after wake)
 - Localized UI in English and Russian with auto-detection and manual switcher
 - Theme switcher (System / Light / Dark) with automatic detection of Windows theme
+
 
 
 
