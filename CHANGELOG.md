@@ -26,8 +26,9 @@ _No unreleased changes yet._
 - Fix a stale update mirror hiding newer releases.
 - Fix rare hangs when closing Settings while audio devices connect or disconnect.
 
-### Security
-- Keep the local path and user name out of the published Minisign signature trusted comment.
+## [1.4.2] - 2026-12-12
+### Changed
+- Find and install NSIS-signed updates (2.0.0 and later) in addition to Velopack ones, migrating existing installations to the new installer automatically.
 
 ## [1.4.1] - 2026-11-23
 ### Fixed
